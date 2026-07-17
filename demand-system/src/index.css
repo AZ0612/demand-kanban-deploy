@@ -1,0 +1,364 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════
+   Aboard Design System — Warm Earth Against Dark Steel
+   遵循 .design/棕色DESIGN.md 规范
+   ═══════════════════════════════════════════════════ */
+
+@theme {
+  /* Colors — Aboard Palette */
+  --color-ember-glow: #de4c00;
+  --color-peach-fuzz: #efa680;
+  --color-deep-forest: #040c06;
+  --color-warm-black: #271503;
+  --color-parchment: #eadfcf;
+  --color-stone-slate: #a49784;
+  --color-light-steel: #e5e7eb;
+  --color-white-canvas: #fffefb;
+  --color-pale-gray: #c1bdba;
+  --color-true-black: #000000;
+
+  /* Semantic aliases — map old class names to Aboard palette */
+  --color-eggshell: #040c06;        /* page bg → Deep Forest */
+  --color-powder: #1a2420;          /* subtle surface → darker forest */
+  --color-chalk: #a49784;           /* borders → Stone Slate */
+  --color-fog: #a49784;             /* muted text on dark bg → Stone Slate */
+  --color-gravel: #a49784;          /* secondary text on dark bg → Stone Slate */
+  --color-slate: #a49784;           /* tertiary text → Stone Slate */
+  --color-cinder: #eadfcf;          /* mid text → Parchment */
+  --color-obsidian: #de4c00;        /* primary accent → Ember Glow */
+  --color-signal-blue: #efa680;     /* link accent → Peach Fuzz */
+  --color-ember: #de4c00;           /* hot accent → Ember Glow */
+
+  /* Semantic Status (adapted for dark theme) */
+  --color-status-danger: #ef4444;
+  --color-status-danger-bg: rgba(239, 68, 68, 0.15);
+  --color-status-danger-border: rgba(239, 68, 68, 0.3);
+  --color-status-warn: #f59e0b;
+  --color-status-warn-bg: rgba(245, 158, 11, 0.15);
+  --color-status-warn-border: rgba(245, 158, 11, 0.3);
+  --color-status-success: #34d399;
+  --color-status-success-bg: rgba(52, 211, 153, 0.15);
+  --color-status-success-border: rgba(52, 211, 153, 0.3);
+
+  /* Typography — Font Families */
+  --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Shadows */
+  --shadow-card: rgba(0, 0, 0, 0.4) 0px 4px 16px 0px;
+  --shadow-card-hover: rgba(0, 0, 0, 0.5) 0px 8px 24px 0px;
+  --shadow-modal: rgba(0, 0, 0, 0.6) 0px 16px 48px 0px;
+
+  /* Border Radius */
+  --radius-card: 8px;
+  --radius-input: 4px;
+  --radius-button: 9999px;
+  --radius-pill: 9999px;
+  --radius-modal: 12px;
+
+  /* Compatibility aliases */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-rose-50: #fff1f2;
+  --color-rose-100: #ffe4e6;
+  --color-rose-200: #fecdd3;
+  --color-rose-300: #fda4af;
+  --color-rose-400: #fb7185;
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #e11d48;
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #e0f2fe;
+  --color-sky-200: #bae6fd;
+  --color-sky-300: #7dd3fc;
+  --color-sky-400: #38bdf8;
+  --color-sky-500: #0ea5e9;
+  --color-sky-600: #0284c7;
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+}
+
+/* ── Global Styles ── */
+
+body {
+  margin: 0;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #040c06;
+  color: #eadfcf;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+/* ── Typography ── */
+
+/* Headline — Inter 700; white on dark bg, dark on parchment card */
+.vl-heading {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #fffefb;
+}
+.vl-card .vl-heading {
+  color: #271503;
+}
+
+/* Section label — Inter 600, dark on parchment, muted on dark */
+.vl-label {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #a49784;
+}
+.vl-card .vl-label {
+  color: #5c4a38;
+}
+
+/* ── Component Classes ── */
+
+/* Pill Button — Ember Glow primary, Parchment secondary */
+.vl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 9999px;
+  padding: 10px 20px;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.vl-btn-primary {
+  background: #de4c00;
+  color: #fffefb;
+  border-color: #de4c00;
+}
+.vl-btn-primary:hover {
+  background: #b84000;
+  border-color: #b84000;
+}
+
+.vl-btn-ghost {
+  background: #eadfcf;
+  color: #271503;
+  border-color: #c1bdba;
+}
+.vl-btn-ghost:hover {
+  background: #d6c9b5;
+}
+
+.vl-btn-outline {
+  background: transparent;
+  color: #eadfcf;
+  border-color: #a49784;
+}
+.vl-card .vl-btn-outline {
+  color: #5c4a38;
+  border-color: #c1bdba;
+}
+.vl-btn-outline:hover {
+  background: rgba(164, 151, 132, 0.15);
+  border-color: #c1bdba;
+}
+
+.vl-btn-danger {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+.vl-btn-danger:hover {
+  background: #dc2626;
+}
+
+/* Card — Parchment surface on dark background */
+.vl-card {
+  background: #eadfcf;
+  border-radius: 8px;
+  box-shadow: rgba(0, 0, 0, 0.4) 0px 4px 16px 0px;
+  border: 1px solid #c1bdba;
+  color: #271503;
+}
+
+/* Inside parchment cards: override light-on-dark text to dark-on-light */
+.vl-card .text-gravel { color: #5c4a38 !important; }
+.vl-card .text-fog { color: #7a6e5f !important; }
+.vl-card .text-stone-slate { color: #5c4a38 !important; }
+.vl-card .text-cinder { color: #271503 !important; }
+.vl-card .text-signal-blue { color: #de4c00 !important; }
+.vl-card .text-eggshell { color: #271503 !important; }
+
+/* Also for bg-parchment sub-cards inside vl-card */
+.bg-parchment .text-gravel { color: #5c4a38 !important; }
+.bg-parchment .text-fog { color: #7a6e5f !important; }
+.bg-parchment .text-stone-slate { color: #5c4a38 !important; }
+
+/* Input — Parchment background, warm borders */
+.vl-input {
+  background: #eadfcf;
+  border: 1px solid #c1bdba;
+  border-radius: 4px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  color: #271503;
+  outline: none;
+  transition: all 0.15s ease;
+  letter-spacing: -0.01em;
+}
+.vl-input:focus {
+  border-color: #de4c00;
+  box-shadow: 0 0 0 2px rgba(222, 76, 0, 0.2);
+}
+.vl-input::placeholder {
+  color: #7a6e5f;
+  font-weight: 400;
+}
+
+/* Select — matching input */
+.vl-select {
+  background: #eadfcf;
+  border: 1px solid #c1bdba;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  color: #271503;
+  outline: none;
+  transition: all 0.15s ease;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+.vl-select:focus {
+  border-color: #de4c00;
+  box-shadow: 0 0 0 2px rgba(222, 76, 0, 0.2);
+}
+.vl-select option {
+  background: #eadfcf;
+  color: #271503;
+}
+
+/* Tag / badge — pill style, warm tones */
+.vl-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border: 1px solid #c1bdba;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  background: transparent;
+  color: #a49784;
+}
+.vl-tag-selected {
+  background: #de4c00;
+  color: #fffefb;
+  border-color: #de4c00;
+}
+
+/* Nav pill — tab style, 30px radius */
+.vl-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  border: 1px solid #a49784;
+  background: transparent;
+  color: #eadfcf;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.vl-nav-pill:hover {
+  background: rgba(164, 151, 132, 0.15);
+}
+.vl-nav-pill-active {
+  background: #de4c00;
+  color: #fffefb;
+  border-color: #de4c00;
+}
+.vl-nav-pill-active:hover {
+  background: #b84000;
+}
+
+/* Section */
+.vl-section {
+  margin-bottom: 8px;
+}
+
+/* Toggle group — segmented control */
+.vl-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  border: 1px solid #a49784;
+  background: transparent;
+  color: #a49784;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.vl-toggle:hover {
+  background: rgba(164, 151, 132, 0.15);
+  border-color: #c1bdba;
+}
+.vl-toggle-active {
+  background: #de4c00;
+  color: #fffefb;
+  border-color: #de4c00;
+}
+.vl-toggle-active:hover {
+  background: #b84000;
+}
